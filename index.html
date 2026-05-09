@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Your Name in Browser Tab -->
+    <title>Polina Engel - Assignment 6</title>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background-color: #dbeeff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .chart-container {
+            width: 60%;
+            margin: auto;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        p {
+            margin-top: 20px;
+        }
+
+        a {
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Descriptive Chart Title -->
+    <h1>Where People Listen to Podcasts</h1>
+
+    <div class="chart-container">
+        <canvas id="podcastChart"></canvas>
+    </div>
+
+    <!-- Clickable Source Link -->
+    <p>
+        Source:
+        <a href="https://www.edisonresearch.com/the-podcast-consumer-2017/" target="_blank">
+            Edison Research Podcast Consumer 2017
+        </a>
+    </p>
+
+    <script>
+        // Arrays with podcast listening data
+        let listenWhere = ["Home", "Work", "Commuting", "Other"];
+        let listenPercent = [51, 14, 25, 10];
+
+        // Create pie chart
+        const ctx = document.getElementById('podcastChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: listenWhere,
+                datasets: [{
+                    data: listenPercent,
+                    backgroundColor: [
+                        '#4e79a7',
+                        '#f28e2b',
+                        '#59a14f',
+                        '#e15759'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
